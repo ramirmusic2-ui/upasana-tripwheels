@@ -245,6 +245,162 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
     "Your journey details have been entered successfully. Live car availability and booking confirmation will be added in the next development stage.";
 });
 </script>
+<!-- UPASANA TripWheels: paste this ENTIRE block once, immediately BEFORE </body> in index.html -->
+<script>
+(() => {
+  const SUPABASE_URL = "https://tqswwaecrefzbcpoqpfl.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_MMF2e1u9zABuFBPsnBmHlQ_bcZCI8Pq";
+
+  // The script injects its own CSS and HTML, so this is one single paste block.
+  const style = document.createElement("style");
+  style.textContent = `
+    #upasana-reg-section{padding:52px 6%;background:#f7f9fc;color:#172b29;font-family:Arial,sans-serif}
+    #upasana-reg-section h2{text-align:center;font-size:30px;margin:0 0 10px}
+    #upasana-reg-section .reg-intro{text-align:center;color:#74817d;line-height:1.6;margin:0 auto 28px;max-width:760px}
+    #upasana-reg-section .reg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin:auto;align-items:start}
+    #upasana-reg-section .reg-card{background:#fff;border:1px solid #e1e7e4;border-radius:14px;padding:22px;box-shadow:0 5px 20px #00000008}
+    #upasana-reg-section .reg-card h3{font-size:19px;margin:0 0 8px}
+    #upasana-reg-section .reg-card .reg-desc{font-size:14px;color:#74817d;line-height:1.55;margin:0 0 16px}
+    #upasana-reg-section .reg-form{display:grid;grid-template-columns:1fr;gap:12px}
+    #upasana-reg-section .reg-field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:#263a36}
+    #upasana-reg-section .reg-field input,#upasana-reg-section .reg-field select,#upasana-reg-section .reg-field textarea{width:100%;padding:11px;border:1px solid #dce4e1;border-radius:7px;font:14px Arial,sans-serif;background:white;color:#172b29}
+    #upasana-reg-section .reg-field textarea{min-height:78px;resize:vertical}
+    #upasana-reg-section .reg-submit{padding:13px;background:#104c40;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+    #upasana-reg-section .reg-submit:disabled{opacity:.65;cursor:wait}
+    #upasana-reg-section .reg-msg{font-size:13px;line-height:1.5;min-height:18px;overflow-wrap:anywhere;margin:0}
+    @media(max-width:950px){#upasana-reg-section .reg-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:620px){#upasana-reg-section{padding:38px 5%}#upasana-reg-section .reg-grid{grid-template-columns:1fr}}
+  `;
+  document.head.appendChild(style);
+
+  const formConfigs = [
+    {
+      table: "drivers",
+      title: "1. Driver Joining Form",
+      desc: "For people who want to join UPASANA TripWheels as a driver.",
+      fields: [
+        ["full_name","Full Name","text",true], ["phone","Phone Number","tel",true],
+        ["email","Email Address","email",true], ["city","City","text",true],
+        ["license_number","Driving License Number","text",true], ["license_expiry","License Expiry Date","date",true],
+        ["experience_years","Driving Experience (Years)","number",true],
+        ["vehicle_type","Vehicle Type","select",true,["Hatchback","Sedan","SUV","MUV","Other"]],
+        ["vehicle_brand","Vehicle Brand","text",false], ["vehicle_model","Vehicle Model","text",false],
+        ["vehicle_number","Vehicle Registration Number","text",false],
+        ["joining_type","Joining Type","select",true,["Full Time","Part Time","On Call"]],
+        ["profile_photo_url","Profile Photo URL","url",false], ["license_document_url","License Document URL","url",true],
+        ["vehicle_photo_url","Vehicle Photo URL","url",false], ["rc_document_url","RC Document URL","url",false],
+        ["insurance_document_url","Insurance Document URL","url",false], ["puc_document_url","PUC Document URL","url",false],
+        ["insurance_expiry","Insurance Expiry Date","date",false], ["puc_expiry","PUC Expiry Date","date",false],
+        ["address","Full Address","textarea",true], ["emergency_contact","Emergency Contact Number","tel",true],
+        ["district","District","text",true], ["pin_code","PIN Code","text",true],
+        ["service_area","Preferred Service Area","text",true],
+        ["availability_status","Availability","select",true,["Available","Unavailable"]]
+      ]
+    },
+    {
+      table: "car_owners",
+      title: "2. Car Owner Registration Form",
+      desc: "List your car on UPASANA TripWheels for customer bookings.",
+      fields: [
+        ["owner_name","Owner Name","text",true], ["phone","Phone Number","tel",true],
+        ["email","Email Address","email",true], ["city","City","text",true],
+        ["car_model","Car Model","text",true], ["car_number","Car Registration Number","text",true],
+        ["car_type","Car Type","select",true,["Hatchback","Sedan","SUV","MUV","Luxury","Other"]],
+        ["seating_capacity","Seating Capacity","number",true], ["price_per_km","Price Per KM (₹)","number",true],
+        ["available","Currently Available","select",true,["true","false"]],
+        ["district","District","text",true], ["pin_code","PIN Code","text",true],
+        ["rc_document_url","RC Document URL","url",true],
+        ["insurance_document_url","Insurance Document URL","url",false], ["insurance_expiry","Insurance Expiry Date","date",false],
+        ["puc_document_url","PUC Document URL","url",false], ["puc_expiry","PUC Expiry Date","date",false],
+        ["permit_number","Permit Number","text",false], ["permit_expiry","Permit Expiry Date","date",false],
+        ["fitness_document_url","Fitness Document URL","url",false], ["fitness_expiry","Fitness Expiry Date","date",false],
+        ["vehicle_registration_type","Vehicle Registration Type","text",false]
+      ]
+    },
+    {
+      table: "owner_with_driver",
+      title: "3. Owner With Driver Form",
+      desc: "For car owners who have a vehicle and a driver.",
+      fields: [
+        ["owner_name","Owner Name","text",true], ["phone","Owner Phone Number","tel",true],
+        ["email","Email Address","email",true], ["city","City","text",true],
+        ["car_model","Car Model","text",true], ["car_number","Car Registration Number","text",true],
+        ["car_type","Car Type","select",true,["Hatchback","Sedan","SUV","MUV","Luxury","Other"]],
+        ["seating_capacity","Seating Capacity","number",true], ["driver_name","Driver Name","text",true],
+        ["driver_phone","Driver Phone Number","tel",true], ["license_number","Driver License Number","text",true],
+        ["price_per_km","Price Per KM (₹)","number",true], ["available","Currently Available","select",true,["true","false"]],
+        ["district","District","text",true], ["pin_code","PIN Code","text",true],
+        ["rc_document_url","RC Document URL","url",true]
+      ]
+    }
+  ];
+
+  const section = document.createElement("section");
+  section.id = "upasana-reg-section";
+  section.innerHTML = `<h2>Registration Forms</h2><p class="reg-intro">Choose a registration form and submit your details to join UPASANA TripWheels.</p><div class="reg-grid"></div>`;
+  const currentScript = document.currentScript;
+  currentScript.parentNode.insertBefore(section, currentScript);
+  const grid = section.querySelector(".reg-grid");
+
+  function buildField(field, formIndex, fieldIndex) {
+    const [name,label,type,required,options] = field;
+    const wrapper = document.createElement("div"); wrapper.className = "reg-field";
+    const id = `upasana-${formIndex}-${fieldIndex}`;
+    const labelEl = document.createElement("label"); labelEl.htmlFor = id; labelEl.textContent = label + (required ? " *" : "");
+    let input;
+    if (type === "select") {
+      input = document.createElement("select");
+      const placeholder = document.createElement("option"); placeholder.value = ""; placeholder.textContent = `Select ${label}`; input.appendChild(placeholder);
+      options.forEach(option => { const opt = document.createElement("option"); opt.value = option; opt.textContent = name === "available" ? (option === "true" ? "Yes" : "No") : option; input.appendChild(opt); });
+    } else if (type === "textarea") {
+      input = document.createElement("textarea"); input.placeholder = label;
+    } else {
+      input = document.createElement("input"); input.type = type; input.placeholder = label;
+    }
+    input.id = id; input.name = name; input.required = required;
+    if (type === "number") { input.min = "0"; input.step = name === "price_per_km" ? "0.01" : "1"; }
+    wrapper.append(labelEl,input); return wrapper;
+  }
+
+  formConfigs.forEach((config, formIndex) => {
+    const card = document.createElement("article"); card.className = "reg-card";
+    const title = document.createElement("h3"); title.textContent = config.title;
+    const desc = document.createElement("p"); desc.className = "reg-desc"; desc.textContent = config.desc;
+    const form = document.createElement("form"); form.className = "reg-form";
+    config.fields.forEach((field, fieldIndex) => form.appendChild(buildField(field,formIndex,fieldIndex)));
+    const button = document.createElement("button"); button.type = "submit"; button.className = "reg-submit"; button.textContent = "Submit Registration";
+    const message = document.createElement("p"); message.className = "reg-msg"; message.setAttribute("aria-live","polite");
+    form.append(button,message); card.append(title,desc,form); grid.appendChild(card);
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault(); message.textContent = ""; message.style.color = "#176c58";
+      button.disabled = true; button.textContent = "Submitting...";
+      const data = {};
+      config.fields.forEach(([name,,type]) => {
+        const control = form.elements.namedItem(name);
+        if (!control || control.value.trim() === "") return;
+        const value = control.value.trim();
+        data[name] = type === "number" ? Number(value) : (name === "available" ? value === "true" : value);
+      });
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/${config.table}`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error(await response.text() || `Supabase request failed (${response.status})`);
+        form.reset(); message.textContent = "Registration submitted successfully! Our team will review your details.";
+      } catch (error) {
+        console.error("Registration submit error:",error);
+        message.style.color = "#b42318";
+        message.textContent = "Submission failed. Please verify the table columns and INSERT policy. Error: " + (error.message || "Unknown error");
+      } finally {
+        button.disabled = false; button.textContent = "Submit Registration";
+      }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
