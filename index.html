@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -111,6 +111,8 @@ a{color:inherit}
 body.modal-open{overflow:hidden}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding-top:60px;gap:30px}.hero-panel{justify-self:start;width:min(100%,470px)}.fields{grid-template-columns:repeat(2,1fr)}.service-grid,.owner-grid,.why-grid{grid-template-columns:1fr 1fr}.nav{gap:15px}}
 @media(max-width:620px){.header-inner{padding:12px 17px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:15px 20px 20px;box-shadow:0 14px 22px #102b4615;flex-direction:column;align-items:stretch;gap:0}.nav.show{display:flex}.nav a{padding:12px 5px;border-bottom:1px solid #edf1f5}.nav .nav-cta{text-align:center;margin-top:9px;border:0}.hero-inner{padding:52px 19px 92px}.hero h1{letter-spacing:-1.6px}.hero-copy{font-size:14px}.hero-panel{padding:20px}.section-wrap{padding-left:17px;padding-right:17px}.booking-wrap{margin-top:-42px}.booking-box{padding:21px 17px}.fields{grid-template-columns:1fr;gap:13px}.booking-bottom{align-items:stretch}.search-btn{width:100%}.section{padding-top:58px;padding-bottom:55px}.section-title .section-heading{font-size:27px}.service-grid,.owner-grid,.why-grid{grid-template-columns:1fr}.owner-area{padding:55px 17px}.owner-intro .section-heading{font-size:27px}.footer-inner{flex-direction:column}.reg-form{grid-template-columns:1fr}.modal-body{padding:17px}.modal-head{padding:15px 17px}}
+
+.ride-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:24px}.ride-option{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;text-align:left;cursor:pointer;color:var(--ink)}.ride-option:hover{transform:translateY(-2px);border-color:var(--gold)}.ride-option h3{font-size:15px;color:var(--navy);margin:12px 0 6px}.ride-option p,.booking-note{font-size:12px;color:var(--muted);line-height:1.6}.ride-option .choose-link{display:block;margin-top:12px;font-size:11px;font-weight:900;color:#a76b18}.booking-modal .modal{width:min(100%,820px)}.booking-modal .reg-form{grid-template-columns:repeat(2,1fr)}.booking-modal .reg-field.full{grid-column:1/-1}.support-area{background:#fff;padding:58px 24px}.support-inner{max-width:900px;margin:auto}.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.support-card{border:1px solid var(--line);border-radius:15px;padding:23px;background:#fbfcfe}.support-card h3{color:var(--navy);margin:8px 0}.support-card p{font-size:12px;color:var(--muted);margin-bottom:12px}@media(max-width:850px){.ride-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.ride-grid,.support-grid,.booking-modal .reg-form{grid-template-columns:1fr}.booking-modal .reg-field.full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -122,7 +124,7 @@ body.modal-open{overflow:hidden}
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
     <nav class="nav" id="mainNav">
-      <a href="#home">Home</a><a href="#services">Services</a><a href="#owners">Partner with us</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#owners">Partner with us</a><a href="#support">Support</a><a href="#contact">Contact</a>
       <a class="nav-cta" href="#booking">Book a ride</a>
     </nav>
   </div>
@@ -147,25 +149,27 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
-<div class="section-wrap booking-wrap" id="booking">
-  <section class="booking-box">
-    <div class="section-kicker">Start your journey</div>
-    <h2 class="section-heading">Plan Your Ride</h2>
-    <p class="section-desc">Share your travel details to get started.</p>
-    <form id="bookingForm">
-      <div class="fields">
-        <div class="field"><label for="trip">BOOKING TYPE</label><select id="trip" required><option value="">Choose booking type</option><option>Local City Ride</option><option>Hourly Booking</option><option>Half Day Booking</option><option>Full Day Booking</option><option>One Way</option><option>Same Day Return</option><option>Round Trip</option><option>Multi-Day Return</option></select></div>
-        <div class="field"><label for="pickup">PICKUP LOCATION</label><input type="text" id="pickup" list="locationSuggestions" placeholder="Enter pickup location" autocomplete="street-address" required></div>
-        <div class="field"><label for="drop">DROP LOCATION</label><input type="text" id="drop" list="locationSuggestions" placeholder="Enter destination" autocomplete="street-address" required></div>
-        <datalist id="locationSuggestions"><option value="Kolkata"><option value="Howrah"><option value="Salt Lake"><option value="New Town"><option value="Kolkata Airport"><option value="Digha"><option value="Mandarmani"><option value="Siliguri"><option value="Darjeeling"><option value="Kalimpong"><option value="Durgapur"><option value="Asansol"><option value="Shantiniketan"><option value="Malda"><option value="Haldia"></datalist>
-        <div class="field"><label for="date">JOURNEY DATE</label><input type="date" id="date" required></div>
-        <div class="field"><label for="returnDate">RETURN DATE (OPTIONAL)</label><input type="date" id="returnDate"></div>
-        <div class="field"><label for="passengers">PASSENGERS</label><select id="passengers" required><option value="">Select passengers</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-      </div>
-      <div class="booking-bottom"><button type="submit" class="search-btn">SUBMIT JOURNEY DETAILS →</button><p class="message" id="message" aria-live="polite">Booking confirmation and live car availability are not active yet.</p></div>
-    </form>
-  </section>
-</div>
+<section class="section-wrap booking-wrap" id="booking"><div class="booking-box"><div class="section-kicker">Choose your journey</div><h2 class="section-heading">Book the Ride That Fits Your Plan</h2><p class="section-desc">Select a ride category to open its booking enquiry form.</p><div class="ride-grid">
+<button class="ride-option" type="button" data-ride="City to City Rides"><div class="service-icon">🛣️</div><h3>City to City Rides</h3><p>Travel between cities and towns.</p><span class="choose-link">BOOK THIS RIDE →</span></button>
+<button class="ride-option" type="button" data-ride="City Area Rides"><div class="service-icon">🚕</div><h3>City Area Rides</h3><p>Local rides within your city.</p><span class="choose-link">BOOK THIS RIDE →</span></button>
+<button class="ride-option" type="button" data-ride="City to Village Rides"><div class="service-icon">🌳</div><h3>City to Village Rides</h3><p>Travel from a city to a village.</p><span class="choose-link">BOOK THIS RIDE →</span></button>
+<button class="ride-option" type="button" data-ride="Village to City Rides"><div class="service-icon">🏙️</div><h3>Village to City Rides</h3><p>Travel from a village to a city.</p><span class="choose-link">BOOK THIS RIDE →</span></button></div><p class="booking-note" style="margin-top:15px">Hourly, full-day, one-way and round-trip enquiries. Maximum booking duration: 7 days.</p></div></section>
+<div class="modal-backdrop booking-modal" id="rideBookingModal" role="dialog" aria-modal="true" aria-labelledby="rideModalTitle"><div class="modal"><div class="modal-head"><h2 id="rideModalTitle">Ride Booking Enquiry</h2><button class="modal-close" id="rideModalClose" type="button">×</button></div><div class="modal-body"><p class="modal-desc">Enter your travel details. The team will contact you to confirm availability.</p><form id="rideEnquiryForm" class="reg-form">
+<div class="reg-field"><label for="rideCategory">Ride category</label><input id="rideCategory" name="rideCategory" readonly required></div>
+<div class="reg-field"><label for="bookingType">Booking type *</label><select id="bookingType" name="bookingType" required><option value="">Choose type</option><option>Hourly</option><option>Full Day</option><option>One Way</option><option>Round Trip</option></select></div>
+<div class="reg-field"><label for="customerName">Customer name *</label><input id="customerName" name="customerName" required></div>
+<div class="reg-field"><label for="customerPhone">Mobile number *</label><input id="customerPhone" name="customerPhone" type="tel" required pattern="[0-9+() -]{8,18}"></div>
+<div class="reg-field"><label for="ridePickup">Pickup location *</label><input id="ridePickup" name="ridePickup" required></div>
+<div class="reg-field"><label for="rideDrop">Drop location *</label><input id="rideDrop" name="rideDrop" required></div>
+<div class="reg-field"><label for="rideStartDate">Journey date *</label><input id="rideStartDate" name="rideStartDate" type="date" required></div>
+<div class="reg-field"><label for="rideStartTime">Pickup time *</label><input id="rideStartTime" name="rideStartTime" type="time" required></div>
+<div class="reg-field" id="hoursField" hidden><label for="durationHours">Number of hours *</label><select id="durationHours" name="durationHours"><option value="">Select hours</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
+<div class="reg-field" id="daysField" hidden><label for="durationDays">Number of days (maximum 7) *</label><select id="durationDays" name="durationDays"><option value="">Select days</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div class="reg-field" id="returnDateField" hidden><label for="rideReturnDate">Return date *</label><input id="rideReturnDate" name="rideReturnDate" type="date"></div>
+<div class="reg-field" id="returnTimeField" hidden><label for="rideReturnTime">Return time *</label><input id="rideReturnTime" name="rideReturnTime" type="time"></div>
+<div class="reg-field"><label for="ridePassengers">Passengers *</label><select id="ridePassengers" name="ridePassengers" required><option value="">Select passengers</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="reg-field full"><label for="rideNotes">Additional details (optional)</label><input id="rideNotes" name="rideNotes"></div>
+<button class="reg-submit" type="submit">Send Booking Enquiry</button><p class="reg-msg" id="rideEnquiryMessage" aria-live="polite"></p></form><p class="booking-note">This is an enquiry form, not a confirmed booking. Online booking storage, payment and live vehicle availability are not connected yet.</p></div></div></div>
 
 <section class="section section-wrap" id="services">
   <div class="section-title"><div class="section-kicker">Travel your way</div><h2 class="section-heading">Our Travel Services</h2><p class="section-desc">Whether it is a quick city trip or a longer journey, choose a travel option that suits your plans.</p></div>
@@ -197,7 +201,7 @@ body.modal-open{overflow:hidden}
 </section>
 </main>
 
-<footer class="footer" id="contact">
+<section class="support-area" id="support"><div class="support-inner"><div class="section-title"><div class="section-kicker">We are here to help</div><h2 class="section-heading">Customer & Driver Support</h2><p class="section-desc">Separate WhatsApp helpdesks for customers and travel partners.</p></div><div class="support-grid"><div class="support-card"><div class="service-icon">💬</div><h3>Customer Support</h3><p>For ride enquiries and customer assistance.</p><strong>WhatsApp number to be added</strong></div><div class="support-card"><div class="service-icon">🚘</div><h3>Driver Support</h3><p>For driver joining and partner assistance.</p><strong>WhatsApp number to be added</strong></div></div></div></section><footer class="footer" id="contact">
   <div class="footer-inner">
     <div><a class="brand" href="#home"><div class="brand-mark">U</div><div><div class="brand-name">UPASANA <span>TripWheels</span></div><div class="brand-tag">Travel with confidence</div></div></a><p>Your Journey, Our Priority.</p><p>Starting across West Bengal, India.</p></div>
     <div class="footer-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#owners">Partner with us</a><a href="mailto:">Contact</a></div>
@@ -235,7 +239,19 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
 });
 
 (() => {
-  const SUPABASE_URL = "https://tqswwaecrefzbcpoqpfl.supabase.co";
+  
+(() => {
+ const modal=document.getElementById("rideBookingModal"),form=document.getElementById("rideEnquiryForm"),type=document.getElementById("bookingType"),start=document.getElementById("rideStartDate"),ret=document.getElementById("rideReturnDate"),hours=document.getElementById("durationHours"),days=document.getElementById("durationDays"),msg=document.getElementById("rideEnquiryMessage");
+ const hoursBox=document.getElementById("hoursField"),daysBox=document.getElementById("daysField"),retBox=document.getElementById("returnDateField"),retTimeBox=document.getElementById("returnTimeField");
+ const now=new Date(),today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);start.min=today;ret.min=today;
+ function update(){const t=type.value,h=t==="Hourly",d=t==="Full Day",r=t==="Round Trip";hoursBox.hidden=!h;daysBox.hidden=!d;retBox.hidden=!r;retTimeBox.hidden=!r;hours.required=h;days.required=d;ret.required=r;document.getElementById("rideReturnTime").required=r;if(!h)hours.value="";if(!d)days.value="";if(!r){ret.value="";document.getElementById("rideReturnTime").value="";}}
+ type.addEventListener("change",update);start.addEventListener("change",()=>{ret.min=start.value||today;if(ret.value&&ret.value<start.value)ret.value="";});
+ document.querySelectorAll("[data-ride]").forEach(btn=>btn.addEventListener("click",()=>{form.reset();document.getElementById("rideCategory").value=btn.dataset.ride;msg.textContent="";update();modal.classList.add("open");document.body.classList.add("modal-open");}));
+ const close=()=>{modal.classList.remove("open");document.body.classList.remove("modal-open");};document.getElementById("rideModalClose").addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close();});
+ form.addEventListener("submit",e=>{e.preventDefault();if(start.value<today){msg.textContent="Choose today or a future date.";return;}if(type.value==="Round Trip"){if(!ret.value||ret.value<start.value){msg.textContent="Return date must be on or after journey date.";return;}const span=(new Date(ret.value+"T00:00:00")-new Date(start.value+"T00:00:00"))/86400000;if(span>6){msg.textContent="Maximum booking duration is 7 days, including the journey date.";return;}}msg.textContent="Your details are filled in. Online booking submission is not connected yet; this enquiry is not stored or confirmed.";});
+})();
+
+const SUPABASE_URL = "https://tqswwaecrefzbcpoqpfl.supabase.co";
   const SUPABASE_KEY = "sb_publishable_MMF2e1u9zABuFBPsnBmHlQ_bcZCI8Pq";
   const formConfigs = [
     {table:"drivers",title:"Driver Joining Form",desc:"For people who want to join UPASANA TripWheels as a driver.",fields:[
