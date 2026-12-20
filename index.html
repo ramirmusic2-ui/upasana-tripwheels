@@ -217,26 +217,7 @@ body.modal-open{overflow:hidden}
 </div>
 
 <script>
-const journeyDate = document.getElementById("date");
-const returnDate = document.getElementById("returnDate");
-const today = new Date().toLocaleDateString("en-CA");
-journeyDate.min = today;
-returnDate.min = today;
-journeyDate.addEventListener("change", function(){
-  returnDate.min = this.value || today;
-  if(returnDate.value && returnDate.value < this.value) returnDate.value = "";
-});
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const pickup = document.getElementById("pickup").value.trim();
-  const drop = document.getElementById("drop").value.trim();
-  const date = journeyDate.value;
-  const message = document.getElementById("message");
-  if(pickup.toLowerCase() === drop.toLowerCase()){message.textContent = "Pickup and drop locations must be different.";return;}
-  if(date < today){message.textContent = "Please select a valid future journey date.";return;}
-  if(returnDate.value && returnDate.value < date){message.textContent = "Return date cannot be before journey date.";return;}
-  message.textContent = "Your journey details are filled in. Online booking submission and live car availability will be added in the next development stage.";
-});
+/* Removed obsolete booking-form script: the old form IDs no longer exist in this updated layout. */
 
 (() => {
   
